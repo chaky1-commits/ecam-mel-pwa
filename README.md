@@ -15,5 +15,5 @@ index.html · ecam-mel.js · mel-data.json · manifest.webmanifest · sw.js · i
 
 ## MEL 개정판으로 갱신
 1. `mel-data.json`을 새 파일로 교체해서 올립니다 (`build_mel_data.py`로 PDF에서 생성).
-2. `sw.js` 맨 위의 `ecam-mel-v1`을 `ecam-mel-v2`처럼 올립니다.
+2. `sw.js` 맨 위의 `ecam-mel-v2`를 `ecam-mel-v3`처럼 올립니다.
 3. 폰에서 앱을 열면 새 데이터를 받아 두고, 다음에 열 때부터 적용됩니다 (앱을 한 번 완전히 닫았다가 다시 여세요).
