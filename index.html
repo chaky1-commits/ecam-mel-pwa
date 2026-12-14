@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>ECAM Alert · MEL</title>
+<title>MEL · CDL · NEF</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1f9d3a">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ECAM MEL">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,14 +18,16 @@
 @media (prefers-color-scheme:dark){:root{--pg:#0f1115}}
 html,body{margin:0}
 body{background:var(--pg);min-height:100vh}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pg);z-index:10}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#000;z-index:40}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<script src="pdf-parse.js"></script>
 <script src="ecam-mel.js"></script>
+<script src="mel-app.js"></script>
 <script>
-EcamMel.mount(document.getElementById("app"), { dataUrl: "mel-data.json" });
+MelApp.mount(document.getElementById("app"), { dataUrl: "mel-data.json", pdfjsBase: "./" });
 if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 </script>
 </body>

@@ -1,6 +1,6 @@
 // 개정 때 버전을 올리면 기기의 옛 캐시가 정리됩니다.
-const V = "ecam-mel-v2";
-const FILES = ["./", "index.html", "ecam-mel.js", "mel-data.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const V = "ecam-mel-v3";
+const FILES = ["./", "index.html", "ecam-mel.js", "pdf-parse.js", "mel-app.js", "mel-data.json", "pdf.min.js", "pdf.worker.min.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
