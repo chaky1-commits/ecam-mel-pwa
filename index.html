@@ -23,11 +23,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </head>
 <body>
 <div id="app"></div>
-<script src="pdf-parse.js"></script>
 <script src="ecam-mel.js"></script>
 <script src="mel-app.js"></script>
 <script>
-MelApp.mount(document.getElementById("app"), { dataUrl: "mel-data.json", pdfjsBase: "./" });
+MelApp.mount(document.getElementById("app"), { pdfjsBase: "./", pdf: { ops: "ops.pdf", cdl: "cdl.pdf" } });
 if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 </script>
 </body>
