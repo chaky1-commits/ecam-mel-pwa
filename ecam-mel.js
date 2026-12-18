@@ -91,7 +91,7 @@ if(op){P.to.forEach(function(tt){var key=c+"|"+tt,g=P.t[tt],rf=(g.l[0].refs||[])
 h+='<div class="it'+(OPENK[key]?" open":"")+'" data-k="'+esc(key)+'"><div class="hd"><span>'+esc(g.r||tt)+'</span><span class="rt"><span class="ar">›</span></span></div><div class="bd">'+(OPENK[key]?g.l.map(function(e){return entryHTML(e,r)}).join(""):"")+"</div></div>"})}
 h+="</div>"})});
 var ih="",ni=0;
-if(k){var seen={},rows=[];Object.keys(M.items).sort().forEach(function(n){M.items[n].forEach(function(b){if(seen[n]||!apOK(b.ap,r))return;
+if(k&&!opts.embedded){var seen={},rows=[];Object.keys(M.items).sort().forEach(function(n){M.items[n].forEach(function(b){if(seen[n]||!apOK(b.ap,r))return;
 var hay=(b.n+" "+clean(b.t)+" "+b.subs.map(function(x){return x.c+" "+clean(x.t)}).join(" ")).toLowerCase();
 if(hay.indexOf(k)>-1){seen[n]=1;rows.push(b)}})});
 ni=rows.length;
