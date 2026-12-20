@@ -1,6 +1,6 @@
 // 앱 파일(코드)을 바꿔 올릴 때는 버전을 올리세요 (옛 캐시 정리)
-const V = "ecam-mel-v9";
-const CORE = ["./", "index.html", "ecam-mel.js", "mel-app.js", "mel-data.json", "cdl-data.json", "nef-data.json", "pdf.min.js", "pdf.worker.min.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const V = "ecam-mel-v11";
+const CORE = ["./", "index.html", "ecam-mel.js", "mel-app.js", "mel-data.json", "cdl-data.json", "nef-data.json", "work-data.json", "pdf.min.js", "pdf.worker.min.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 const PDFS = ["ops.pdf", "cdl.pdf"];  // 큰 파일은 따로 (실패해도 설치는 진행)
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(async c => {

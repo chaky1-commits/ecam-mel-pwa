@@ -32,12 +32,27 @@ var CSS=".mapp{--bg:#f3f4f6;font:16px/1.4 system-ui,-apple-system,'Noto Sans KR'
 ".mapp .dg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 8px}.mapp .dg i{display:block;font-style:normal;color:var(--sub);font-size:10px;font-weight:600;text-transform:uppercase}.mapp .dg div{font-weight:700;font-size:12px;overflow-wrap:anywhere}"+
 ".mapp .mbtn{background:var(--card);border:2px solid var(--gr);color:var(--tx);border-radius:12px;padding:5px 12px;font:700 12px system-ui,-apple-system,sans-serif;margin-top:8px}.mapp .mbtn.on{background:var(--gr);color:#fff}"+
 ".mapp .mp{margin-top:6px;font-size:13px}"+
-".mapp .wfs{font-size:12px;color:var(--sub);overflow-wrap:anywhere}"+
+".mapp .wgh{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--ln);font-weight:700;font-size:13px;cursor:pointer}.mapp .wgh small{color:var(--sub);font-weight:500;font-size:11px}"+
+".mapp .wr{padding:6px 0 6px 9px;border-left:3px solid var(--gr);margin:6px 0 8px 2px}.mapp .wd{font-weight:800;font-size:12px;color:var(--gr)}.mapp .wm{font-size:12px;font-weight:700;margin:2px 0;overflow-wrap:anywhere}.mapp .wm small{font-weight:500;color:var(--sub)}"+
+".mapp .wl{font-size:12px;margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.mapp .wl i{font-style:normal;color:var(--sub);font-size:10px;font-weight:700;text-transform:uppercase;margin-right:5px}"+
 ".mapp .pri{display:inline-block;border-radius:10px;padding:2px 8px;margin-right:5px;font-weight:800;font-size:11px;color:#fff;background:#888}.mapp .pri.high{background:#d93636}.mapp .pri.medium{background:#e08a00}.mapp .pri.low{background:#6b7280}"+
 ".mapp .gcard{margin:8px 16px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--card);padding:10px 12px}.mapp .gh{display:flex;align-items:center;gap:10px}.mapp .gh b{flex:1;font-size:14px}.mapp .gs{font-size:12px;color:var(--sub)}"+
 ".mapp .gh button,.mapp .gbs button{background:var(--gr);color:#fff;border:0;border-radius:10px;padding:7px 12px;font:700 13px system-ui}.mapp .gb{margin-top:8px}.mapp .gx{font-size:12px;color:var(--sub);margin-bottom:6px}"+
 ".mapp .gi{width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:14px}.mapp .gbs{display:flex;gap:8px;margin-top:8px}.mapp .gm{font-size:12px;margin-top:6px;color:var(--sub);overflow-wrap:anywhere}"+
-".mapp .opl,.mapp .cdlt,.mapp .tw,.mapp .chips2{touch-action:pan-x pan-y}";
+".mapp .opl,.mapp .cdlt,.mapp .tw,.mapp .chips2{touch-action:pan-x pan-y}"+
+".mapp{touch-action:pan-y pinch-zoom}"+
+".mapp .fix{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}"+
+".mapp .top2{padding:10px 16px 8px}.mapp .top2 h1{font-size:clamp(15px,4.6vw,20px);margin:0 0 8px;white-space:nowrap}"+
+".mapp .hrow{display:flex;gap:8px}.mapp .hrow .fld{margin:0;flex:1.6;min-width:0;padding:0 10px}.mapp .hrow .fld.tl{flex:1}.mapp .hrow .fld input{padding:10px 0;font-size:15px}"+
+".mapp .tabs4{display:flex;background:#000}.mapp .tabs4 button{flex:1;background:none;border:0;color:#8a8a8a;font:700 14px system-ui,-apple-system,sans-serif;padding:11px 2px;white-space:nowrap;cursor:pointer}"+
+".mapp .tabs4 button.on{color:#fff;box-shadow:inset 0 -3px 0 #21a838}.mapp .tabs4 button i{font-style:normal;font-size:12px;background:#333;color:#bbb;border-radius:10px;padding:1px 7px;margin-left:3px}.mapp .tabs4 button i.hot{background:#21a838;color:#fff}"+
+".mapp section[hidden]{display:none}"+
+".mapp .dcard{scroll-margin-top:132px}"+
+"@keyframes mslR{from{transform:translateX(36px);opacity:.2}to{transform:none;opacity:1}}@keyframes mslL{from{transform:translateX(-36px);opacity:.2}to{transform:none;opacity:1}}.mapp section.inR{animation:mslR .22s ease-out}.mapp section.inL{animation:mslL .22s ease-out}"+
+".mapp .pft{padding:0 0 8px;font-size:12px}"+
+".mapp .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#999;vertical-align:middle}.mapp .dot.g{background:#21a838}.mapp .dot.o{background:#e08a00}.mapp .dot.y{background:#e0b000}.mapp .dot.r{background:#d33}"+
+"@keyframes mblink{50%{opacity:.3}}.mapp .dot.y{animation:mblink 1s infinite}.mapp .dsub{margin-top:2px;font-weight:500;overflow-wrap:anywhere}"+
+".mapp .wlab{font-size:10px;color:var(--sub);font-weight:700;text-transform:uppercase;margin-top:3px}.mapp .wm{font-size:13px;font-weight:800;margin:1px 0 3px;overflow-wrap:anywhere}";
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function apOK(ap,r){return !r||!ap||!ap.length||ap.indexOf("ALL")>=0||ap.indexOf("HL"+r)>=0}
 function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json()})}
@@ -59,12 +74,13 @@ function mount(el,opts){
  var base=opts.pdfjsBase||"./",dataBase=opts.dataBase||"./";
  if(!document.getElementById("mapp-css")){var st=document.createElement("style");st.id="mapp-css";st.textContent=CSS;document.head.appendChild(st)}
  el.innerHTML='<div class="mapp"><div class="emel" data-id="root">'+
-  '<div class="top"><h1>Aircraft Malfunction Status</h1><div class="fld"><span>🔍</span><input data-id="q" type="search" placeholder="Search ECAM alert, CDL, NEF, MEL item..."></div><div class="fld"><span>✈️ Tail No:</span><input data-id="reg" inputmode="numeric" placeholder="8204"></div></div>'+
-  '<div class="sec"><div class="stt">MEL Dashboard</div><div class="chips2" data-id="btns"></div></div>'+
-  '<div class="dl" data-id="l-mel" hidden><div data-id="melhost"></div></div><div class="dl" data-id="l-item" hidden><div data-id="itemhost"></div></div><div class="dl" data-id="l-cdl" hidden><div data-id="cdlhost"></div></div><div class="dl" data-id="l-nef" hidden><div data-id="nefhost"></div></div>'+
-  '<hr class="sep"><div data-id="defer"></div><hr class="sep"><div data-id="cmsp"></div><hr class="sep"><div data-id="wfp"></div><div data-id="gcard"></div><div class="ft" data-id="pfoot" style="padding:0 16px 40px"></div></div></div>';
+  '<div class="fix"><div class="top2"><h1>Aircraft Malfunction Status</h1><div class="hrow"><div class="fld"><span>🔍</span><input data-id="q" type="search" placeholder="Search..."></div><div class="fld tl"><span>✈️</span><input data-id="reg" inputmode="numeric" placeholder="Tail No."></div></div></div><div class="tabs4" data-id="tabs"></div></div>'+
+  '<section data-p="mel"><div class="sec"><div class="stt">MEL Dashboard</div><div class="ft pft" data-id="pfoot"></div><div class="chips2" data-id="btns"></div></div>'+
+  '<div class="dl" data-id="l-mel" hidden><div data-id="melhost"></div></div><div class="dl" data-id="l-item" hidden><div data-id="itemhost"></div></div><div class="dl" data-id="l-cdl" hidden><div data-id="cdlhost"></div></div><div class="dl" data-id="l-nef" hidden><div data-id="nefhost"></div></div></section>'+
+  '<section data-p="defer" hidden><div data-id="defer"></div></section><section data-p="cms" hidden><div data-id="cmsp"></div></section><section data-p="work" hidden><div data-id="wfp"></div></section>'+
+  '<div data-id="gcard" hidden></div></div></div>';
  function $(i){return el.querySelector('[data-id="'+i+'"]')}
- var KEYS=["mel","item","cdl","nef"],LAB={mel:"MEL Entries",item:"MEL Item",cdl:"CDL",nef:"NEF"},OPEN={mel:false,item:false,cdl:false,nef:false},TAIL="",QRY="",mel=null,items=null,cdl=null,nef=null,docP={};
+ var PAGES=["mel","defer","cms","work"],PLAB={mel:"MEL",defer:"DEFER",cms:"CMS",work:"Work"},page="mel",KEYS=["mel","item","cdl","nef"],LAB={mel:"MEL Entries",item:"MEL Item",cdl:"CDL",nef:"NEF"},OPEN={mel:false,item:false,cdl:false,nef:false},TAIL="",QRY="",mel=null,items=null,cdl=null,nef=null,docP={};
  try{TAIL=(localStorage.getItem("ecam_reg")||"").replace(/\D/g,"")}catch(e){}
  var qI=$("q"),rI=$("reg");rI.value=TAIL;
  // ---------- 원본 PDF ----------
@@ -172,11 +188,11 @@ function mount(el,opts){
  function kstTxt(iso){var d=new Date(iso);if(isNaN(d))return"-";var k=new Date(d.getTime()+9*36e5);return p2(k.getUTCMonth()+1)+"-"+p2(k.getUTCDate())+" "+p2(k.getUTCHours())+":"+p2(k.getUTCMinutes())}
  function hm(at){try{return new Date(at).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
  var PANELS=[];
- function refreshAll(){PANELS.forEach(function(p){p.render()})}
+ function refreshAll(){PANELS.forEach(function(p){p.render()});updateTabs()}
  var LOADING={defer:false,cms:false,wf:false},MSG={defer:"",cms:"",wf:""};
  // 조회 중에는 화면 전체를 다시 그리지 않고 버튼/상태 글자만 바꿔 깜박임을 없앰
- function busy(kind,on,msg){LOADING[kind]=on;if(msg!=null)MSG[kind]=msg;PANELS.forEach(function(p){if(p.busy)p.busy(kind,on,MSG[kind])})}
- function done(kind){LOADING[kind]=false;refreshAll()}
+ function busy(kind,on,msg){LOADING[kind]=on;if(msg!=null)MSG[kind]=msg;PANELS.forEach(function(p){if(p.busy)p.busy(kind)})}
+ function done(kind){LOADING[kind]=false;if(!MSG[kind]&&root.claude&&typeof root.claude.use==="function"){try{localStorage.setItem("ams_mcp_ok","1")}catch(e){}}refreshAll()}
  function loadDefer(){
   if(LOADING.defer)return;busy("defer",true,"조회 중...");
   var now=new Date(),mcp;
@@ -206,101 +222,127 @@ function mount(el,opts){
    CMS[key]={at:Date.now(),items:items};try{localStorage.setItem("rfcms",JSON.stringify(CMS))}catch(e){}MSG.cms=""
   }).catch(function(e){MSG.cms=errMsg(e);if(e&&e.code==="no_client")gOpen()}).then(function(){done("cms")});
  }
- // Work: 기체 번호가 들어간 "work flow" 메일을 찾아 목록으로 보여줌
- var WF={};try{WF=JSON.parse(localStorage.getItem("rfwf")||"{}")}catch(e){}
- function loadWf(){
-  var key=TAIL?"HL"+TAIL:"";if(!key){MSG.wf="Reg를 입력하세요";refreshAll();return}
-  if(LOADING.wf)return;busy("wf",true,"조회 중...");
-  var mcp;
-  getMcp().then(function(m){mcp=m;return mcp.callTool("Gmail","search_threads",{query:'("work flow" OR workflow) '+key,pageSize:20}).then(pl)}).then(function(s){
-   var th=(s&&s.threads)||[],ids=th.map(function(x){var m=x.messages&&x.messages[x.messages.length-1];return m&&m.id}).filter(Boolean);
-   return Promise.all(ids.map(function(id){return mcp.callTool("Gmail","get_message",{messageId:id,messageFormat:"PLAIN_TEXT"}).then(pl).catch(function(){return null})}))
-  }).then(function(res){
-   var its=res.filter(Boolean).map(function(g){return{subject:g.subject||"",date:g.date||"",snip:(g.plaintextBody||"").replace(/\s+/g," ").trim().slice(0,160)}}).sort(function(a,b){return a.date<b.date?1:-1});
-   WF[key]={at:Date.now(),items:its};try{localStorage.setItem("rfwf",JSON.stringify(WF))}catch(e){}MSG.wf=""
-  }).catch(function(e){MSG.wf=errMsg(e);if(e&&e.code==="no_client")gOpen()}).then(function(){done("wf")});
- }
+ var WORK=null,WQ="";
 
- // ---- 패널 (DEFER 현황 / CMS Warning)
+ // ---- 마지막 조회 시간 · 갱신 상태
+ var FRESH=10*60000;
+ function stamp(at){var d=new Date(at);return p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+p2(d.getHours())+":"+p2(d.getMinutes())}
+ function ago(at){var m=Math.round((Date.now()-at)/6e4);return m<1?"방금":m<60?m+"분 전":m<1440?Math.round(m/60)+"시간 전":Math.round(m/1440)+"일 전"}
+ function stHTML(kind){
+  var at=null,extra="";
+  if(kind==="defer"){at=DF&&DF.at;if(DF&&DF.subject)extra=DF.subject+(DF.note?" · "+DF.note:"")}
+  if(kind==="cms"){var c=TAIL?CMS["HL"+TAIL]:null;at=c&&c.at;if(c){var n={};c.items.forEach(function(x){var p=(x.pri||"").toUpperCase();n[p]=(n[p]||0)+1});extra="HIGH "+(n.HIGH||0)+" · MEDIUM "+(n.MEDIUM||0)+" · LOW "+(n.LOW||0)}}
+  var h;
+  if(LOADING[kind])h='<span class="dot y"></span>조회 중...';
+  else if(MSG[kind])h='<span class="dot r"></span>'+esc(MSG[kind]);
+  else if(!TAIL)h='<span class="dot n"></span>Tail No.를 입력하세요';
+  else if(!at)h='<span class="dot n"></span>조회 전 · 조회 버튼을 눌러 주세요';
+  else{var fresh=Date.now()-at<FRESH;h='<span class="dot '+(fresh?"g":"o")+'"></span>마지막 조회 '+stamp(at)+" ("+ago(at)+") · <b>"+(fresh?"최신":"갱신 필요")+"</b>"}
+  return h+(extra?'<div class="dsub">'+esc(extra)+"</div>":"");
+ }
+ function jump(el){if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}
+ function openDetail(p){PANELS.forEach(function(x){if(x.kind===p&&x.openFirst)x.openFirst()})}
+ function qm(txt){var ws=QRY.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!ws.length)return true;var h=String(txt).toLowerCase();return ws.every(function(w){return h.indexOf(w)>=0})}
+ function counts(){var r={defer:null,cms:null,work:null};
+  if(TAIL){if(DF)r.defer=DF.rows.filter(function(x){return x.reg.replace(/\D/g,"")===TAIL}).length;var c=CMS["HL"+TAIL];if(c)r.cms=c.items.length;if(WORK)r.work=(WORK.regs[TAIL]||[]).length}
+  return r}
  var SECN=["1. MEL (Flight Maintenance Log)","2. MEL (Cabin Maintenance Log)","3. CDL","4. NEF & MCM"],SECS=["MEL-F","MEL-C","CDL","NEF"];
- function mkPanel(host,cfg){
-  var open={},copen={};
-  host.innerHTML=(cfg.secs.length?'<div class="df" data-k="d"></div>':"")+(cfg.cms?'<div class="df" data-k="c"></div>':"")+(cfg.wf?'<div class="df" data-k="w"></div>':"");
-  var dEl=cfg.secs.length?host.querySelector('[data-k="d"]'):null,cEl=cfg.cms?host.querySelector('[data-k="c"]'):null,wEl=cfg.wf?host.querySelector('[data-k="w"]'):null,wopen={};
-  function melApi(){return cfg.mel?cfg.mel():null}
-  function attach(it,kind,x){
-   var row=document.createElement("div");row.className="mrow";row.innerHTML='<button class="mbtn">MEL 확인</button>';
-   var panel=document.createElement("div");panel.className="mp";it.appendChild(row);it.appendChild(panel);var on=false,btn=row.firstChild;
-   btn.onclick=function(){on=!on;btn.className="mbtn"+(on?" on":"");panel.innerHTML="";if(!on)return;
-    var api=melApi();if(!api){panel.innerHTML='<div class="min">MEL 데이터를 불러오는 중이에요</div>';return}
-    if(!TAIL)panel.innerHTML='<div class="min" style="color:#d33">Reg를 입력하면 해당 기번 항목만 보여줘요</div>';
-    var out=document.createElement("div");panel.appendChild(out);
-    if(kind==="defer"){var m=/(\d\d-\d\d-\d\d(?:-\d\d)?[A-Z]?)/.exec(x.no||"");if(m)api.renderRef(out,m[1],TAIL,true);else out.innerHTML='<div class="min">MEL 번호(NO)가 없어서 표시할 항목이 없어요</div>'}
-    else api.renderEntries(out,x.warn,TAIL)};
-  }
-  function gridHTML(pairs){return'<div class="dg">'+pairs.map(function(q){return"<div><i>"+esc(q[0])+"</i>"+esc(q[1]||"-")+"</div>"}).join("")+"</div>"}
-  function renderD(){
-   if(!dEl)return;var dg=TAIL;dEl.innerHTML="";
-   var head='<div class="dh"><b>DEFER status'+(dg?" · "+esc(dg):"")+'</b><button class="dbtn"'+(LOADING.defer?" disabled":"")+">DEFER 조회</button></div>";
-   var stat="";if(MSG.defer)stat=MSG.defer;else if(!DF)stat="DEFER 조회 버튼을 눌러 메일을 불러오세요";else if(!dg)stat=(DF.subject||"")+" · Reg를 입력하세요";else stat=(DF.subject||"")+(DF.note?" · "+DF.note:"")+" · "+hm(DF.at)+" 조회";
-   var h=head+'<div class="dstat">'+esc(stat)+"</div>";
-   var body="";
-   if(DF&&dg&&!MSG.defer){
-    var chips='<div class="chips2">',cards="";
-    cfg.secs.forEach(function(si){var rs=DF.rows.filter(function(r){return r.sec===si&&r.reg.replace(/\D/g,"")===dg});
-     chips+='<button class="chip2'+(rs.length?" has":"")+(open[si]?" open":"")+'" data-s="'+si+'">'+SECS[si]+" "+rs.length+"</button>";
-     if(open[si])cards+='<div class="dcard" data-card="'+si+'"><h4><b>'+SECN[si]+"</b><span>"+rs.length+"</span></h4>"+(rs.length?"":'<div class="min">없음</div>')+'<div data-list></div></div>'});
-    body=chips+"</div>"+cards;
-   }
-   dEl.innerHTML=h+body;
-   var b=dEl.querySelector(".dbtn");if(b)b.onclick=loadDefer;
-   dEl.querySelectorAll(".chip2").forEach(function(c){c.onclick=function(){var si=+c.getAttribute("data-s");open[si]=!open[si];renderD()}});
-   dEl.querySelectorAll("[data-card]").forEach(function(card){var si=+card.getAttribute("data-card"),list=card.querySelector("[data-list]");
-    DF.rows.filter(function(r){return r.sec===si&&r.reg.replace(/\D/g,"")===dg}).forEach(function(r){
+ function gridHTML(pairs){return'<div class="dg">'+pairs.map(function(q){return"<div><i>"+esc(q[0])+"</i>"+esc(q[1]||"-")+"</div>"}).join("")+"</div>"}
+ function attach(it,kind,x){
+  var row=document.createElement("div");row.className="mrow";row.innerHTML='<button class="mbtn">MEL 확인</button>';
+  var panel=document.createElement("div");panel.className="mp";it.appendChild(row);it.appendChild(panel);var on=false,btn=row.firstChild;
+  btn.onclick=function(){on=!on;btn.className="mbtn"+(on?" on":"");panel.innerHTML="";if(!on)return;
+   var api=mel;if(!api){panel.innerHTML='<div class="min">MEL 데이터를 불러오는 중이에요</div>';return}
+   if(!TAIL)panel.innerHTML='<div class="min" style="color:#d33">Tail No.를 입력하면 해당 기체 항목만 보여줘요</div>';
+   var out=document.createElement("div");panel.appendChild(out);
+   if(kind==="defer"){var m=/(\d\d-\d\d-\d\d(?:-\d\d)?[A-Z]?)/.exec(x.no||"");if(m)api.renderRef(out,m[1],TAIL,true);else out.innerHTML='<div class="min">MEL 번호(NO)가 없어서 표시할 항목이 없어요</div>'}
+   else api.renderEntries(out,x.warn,TAIL)};
+ }
+ function pageHead(title,btn,kind){return'<div class="dh"><b>'+title+(TAIL?" · "+esc(kind==="cms"?"HL"+TAIL:TAIL):"")+"</b>"+(btn?'<button class="dbtn"'+(LOADING[kind]?" disabled":"")+">"+btn+"</button>":"")+'</div><div class="dstat" data-st>'+(kind==="work"?workSt():stHTML(kind))+"</div>"}
+ function workSt(){
+  if(!WORK)return'<span class="dot y"></span>Work 데이터를 불러오는 중...';
+  if(!TAIL)return'<span class="dot n"></span>Tail No.를 입력하세요';
+  var recs=WORK.regs[TAIL]||[],last=recs.reduce(function(a,x){return x.d&&x.d>a?x.d:a},"");
+  return'<span class="dot g"></span>저장된 데이터 · 기록 '+recs.length+"건"+(last?" · 최근 기록 "+last:"")+'<div class="dsub">'+esc((WORK.meta&&WORK.meta.src||"Work")+" 엑셀 기준 (엑셀을 새로 올릴 때 갱신)")+"</div>";
+ }
+ function mkDefer(host){
+  var open={};
+  function render(){
+   host.innerHTML=pageHead("DEFER status","DEFER 조회","defer")+"<div data-body></div>";
+   host.querySelector(".dbtn").onclick=function(){loadDefer()};
+   if(!(DF&&TAIL))return;
+   var body=host.querySelector("[data-body]"),chips='<div class="chips2">',cards="";
+   var rows=DF.rows.filter(function(r){return r.reg.replace(/\D/g,"")===TAIL});
+   [0,1,2,3].forEach(function(si){var rs=rows.filter(function(r){return r.sec===si&&qm([r.mal,r.no,r.fml,r.issue,r.cat,r.m,r.due].join(" "))});
+    chips+='<button class="chip2'+(rs.length?" has":"")+(open[si]?" open":"")+'" data-s="'+si+'">'+SECS[si]+" "+rs.length+"</button>";
+    if(open[si])cards+='<div class="dcard" data-card="'+si+'"><h4><b>'+SECN[si]+"</b><span>"+rs.length+"</span></h4>"+(rs.length?"":'<div class="min">없음</div>')+"<div data-list></div></div>"});
+   body.innerHTML=chips+"</div>"+cards;
+   body.querySelectorAll(".chip2").forEach(function(c){c.onclick=function(){var si=+c.getAttribute("data-s");open[si]=!open[si];render();if(open[si])jump(host.querySelector('[data-card="'+si+'"]'))}});
+   body.querySelectorAll("[data-card]").forEach(function(card){var si=+card.getAttribute("data-card"),list=card.querySelector("[data-list]");
+    rows.filter(function(r){return r.sec===si&&qm([r.mal,r.no,r.fml,r.issue,r.cat,r.m,r.due].join(" "))}).forEach(function(r){
      var it=document.createElement("div");it.className="dit";
      var f=[["ISSUE DATE",r.issue]];if(si!==3)f.push([si===1?"CML NO":"FML NO",r.fml]);f.push(["CAT",r.cat],["NO",r.no],["M",r.m],["DUE DATE",r.due]);
-     it.innerHTML='<div class="mal">'+esc(r.mal)+"</div>"+gridHTML(f);list.appendChild(it);if(si<2&&cfg.mel)attach(it,"defer",r)})});
+     it.innerHTML='<div class="mal">'+esc(r.mal)+"</div>"+gridHTML(f);list.appendChild(it);if(si<2)attach(it,"defer",r)})});
   }
-  function renderC(){
-   if(!cEl)return;var key=TAIL?"HL"+TAIL:"",c=key?CMS[key]:null;
-   var head='<div class="dh"><b>CMS Warning'+(key?" · "+esc(key):"")+'</b><button class="dbtn"'+(LOADING.cms?" disabled":"")+">CMS 조회</button></div>";
-   var stat="",body="";
-   if(MSG.cms)stat=MSG.cms;else if(!key)stat="Reg를 입력하세요";else if(!c)stat="CMS 조회 버튼을 눌러 메일을 불러오세요";
-   else{var n={};c.items.forEach(function(x){var p=(x.pri||"").toUpperCase();n[p]=(n[p]||0)+1});stat="HIGH "+(n.HIGH||0)+" · MEDIUM "+(n.MEDIUM||0)+" · LOW "+(n.LOW||0)+" · "+hm(c.at)+" 조회";
-    var nw=new Date(),tk=nw.getFullYear()+"-"+p2(nw.getMonth()+1)+"-"+p2(nw.getDate());
-    var sets=[{n:"최근 30일",items:c.items},{n:"오늘 현재",items:c.items.filter(function(x){return kstDay(x.date)===tk})}];
-    body='<div class="chips2 two">'+sets.map(function(st,si){return'<button class="chip2'+(st.items.length?" has":"")+(copen[si]?" open":"")+'" data-c="'+si+'">'+st.n+" "+st.items.length+"건</button>"}).join("")+"</div>";
-    sets.forEach(function(st,si){if(!copen[si])return;body+='<div class="dcard" data-ccard="'+si+'">'+(st.items.length?"":'<div class="min">없음</div>')+'<div data-list></div></div>'});
-    cEl._sets=sets}
-   cEl.innerHTML=head+'<div class="dstat">'+esc(stat)+"</div>"+body;
-   var b=cEl.querySelector(".dbtn");if(b)b.onclick=loadCms;
-   cEl.querySelectorAll("[data-c]").forEach(function(x){x.onclick=function(){var si=+x.getAttribute("data-c");copen[si]=!copen[si];renderC()}});
-   cEl.querySelectorAll("[data-ccard]").forEach(function(card){var si=+card.getAttribute("data-ccard"),list=card.querySelector("[data-list]");
-    (cEl._sets[si].items).forEach(function(x){var it=document.createElement("div");it.className="dit";
+  PANELS.push({kind:"defer",openFirst:function(){if(!DF||!TAIL)return;var rows=DF.rows.filter(function(r){return r.reg.replace(/\D/g,"")===TAIL});var any=[0,1,2,3].some(function(s){return open[s]});if(!any){for(var s=0;s<4;s++){if(rows.some(function(r){return r.sec===s})){open[s]=true;break}}}render();jump(host.querySelector("[data-card]"))},render:render,busy:function(k){if(k!=="defer")return;var s=host.querySelector("[data-st]"),b=host.querySelector(".dbtn");if(s)s.innerHTML=stHTML("defer");if(b)b.disabled=LOADING.defer}});render();
+ }
+ function mkCms(host){
+  var copen={},cpri="";
+  function render(){
+   host.innerHTML=pageHead("CMS Warning","CMS 조회","cms")+"<div data-body></div>";
+   host.querySelector(".dbtn").onclick=function(){loadCms()};
+   var c=TAIL?CMS["HL"+TAIL]:null;if(!c)return;
+   var nw=new Date(),tk=nw.getFullYear()+"-"+p2(nw.getMonth()+1)+"-"+p2(nw.getDate());
+   var allP=c.items.filter(function(x){return qm([x.warn,x.ata,x.fn,x.ft,x.pri].join(" "))}),pc={HIGH:0,MEDIUM:0,LOW:0};allP.forEach(function(x){var q=(x.pri||"").toUpperCase();if(pc[q]!=null)pc[q]++});var all=cpri?allP.filter(function(x){return(x.pri||"").toUpperCase()===cpri}):allP;
+   var sets=[{n:"최근 30일",items:all},{n:"오늘 현재",items:all.filter(function(x){return kstDay(x.date)===tk})}];
+   var body=host.querySelector("[data-body]"),h='<div class="chips2 two">'+sets.map(function(st,si){return'<button class="chip2'+(st.items.length?" has":"")+(copen[si]?" open":"")+'" data-c="'+si+'">'+st.n+" "+st.items.length+"건</button>"}).join("")+"</div>";
+   h+='<div class="chips2 three">'+["HIGH","MEDIUM","LOW"].map(function(p){return'<button class="chip2'+(pc[p]?" has":"")+(cpri===p?" open":"")+'" data-pr="'+p+'">'+p+" "+pc[p]+"</button>"}).join("")+"</div>";
+   sets.forEach(function(st,si){if(!copen[si])return;h+='<div class="dcard" data-ccard="'+si+'">'+(st.items.length?"":'<div class="min">없음</div>')+"<div data-list></div></div>"});
+   body.innerHTML=h;
+   body.querySelectorAll("[data-c]").forEach(function(x){x.onclick=function(){var si=+x.getAttribute("data-c");copen[si]=!copen[si];render();if(copen[si])jump(host.querySelector('[data-ccard="'+si+'"]'))}});
+   body.querySelectorAll("[data-pr]").forEach(function(x){x.onclick=function(){var p=x.getAttribute("data-pr");cpri=cpri===p?"":p;copen[0]=true;render();jump(host.querySelector("[data-ccard]"))}});
+   body.querySelectorAll("[data-ccard]").forEach(function(card){var si=+card.getAttribute("data-ccard"),list=card.querySelector("[data-list]");
+    sets[si].items.forEach(function(x){var it=document.createElement("div");it.className="dit";
      it.innerHTML='<div class="mal"><span class="pri '+esc((x.pri||"").toLowerCase())+'">'+esc(x.pri||"-")+"</span>"+esc(x.warn)+"</div>"+gridHTML([["DATE (KST)",kstTxt(x.date)],["FLIGHT",x.fn],["FROM/TO",x.ft],["ATA",x.ata],["OCC",x.occ],["TYPE",x.rt]]);
      list.appendChild(it);attach(it,"cms",x)})});
   }
-  function renderW(){
-   if(!wEl)return;var key=TAIL?"HL"+TAIL:"",c=key?WF[key]:null;
-   var head='<div class="dh"><b>Work'+(key?" · "+esc(key):"")+'</b><button class="dbtn"'+(LOADING.wf?" disabled":"")+">Work 조회</button></div>";
-   var stat="",body="";
-   if(MSG.wf)stat=MSG.wf;else if(!key)stat="Reg를 입력하세요";else if(!c)stat="Work 조회 버튼을 눌러 메일을 불러오세요";
-   else{
-    var now=Date.now(),yr=now-365*864e5,mo=now-30*864e5,tm=function(x){var d=Date.parse(x.date);return isNaN(d)?0:d};
-    var sets=[{n:"모두",items:c.items},{n:"최근 1년",items:c.items.filter(function(x){return tm(x)>=yr})},{n:"최근 30일",items:c.items.filter(function(x){return tm(x)>=mo})}];
-    stat=hm(c.at)+" 조회 · "+c.items.length+"건";
-    body='<div class="chips2">'+sets.map(function(st,si){return'<button class="chip2'+(st.items.length?" has":"")+(wopen[si]?" open":"")+'" data-w="'+si+'">'+st.n+" "+st.items.length+"</button>"}).join("")+"</div>";
-    sets.forEach(function(st,si){if(!wopen[si])return;body+='<div class="dcard" data-wcard="'+si+'">'+(st.items.length?"":'<div class="min">없음</div>')+'<div data-list></div></div>'});
-    wEl._sets=sets}
-   wEl.innerHTML=head+'<div class="dstat">'+esc(stat)+"</div>"+body;
-   var b=wEl.querySelector(".dbtn");if(b)b.onclick=loadWf;
-   wEl.querySelectorAll("[data-w]").forEach(function(x){x.onclick=function(){var si=+x.getAttribute("data-w");wopen[si]=!wopen[si];renderW()}});
-   wEl.querySelectorAll("[data-wcard]").forEach(function(card){var si=+card.getAttribute("data-wcard"),list=card.querySelector("[data-list]");
-    wEl._sets[si].items.forEach(function(x){var it=document.createElement("div");it.className="dit";
-     it.innerHTML='<div class="mal">'+esc(x.subject||"(제목 없음)")+'</div><div class="dstat" style="margin:0 0 3px">'+esc(x.date?kstTxt(x.date):"-")+'</div><div class="wfs">'+esc(x.snip)+"</div>";list.appendChild(it)})});
-  }
-  var p={render:function(){renderD();renderC();renderW()},busy:function(kind,on,msg){var el=kind==="defer"?dEl:kind==="cms"?cEl:wEl;if(!el)return;var b=el.querySelector(".dbtn"),s=el.querySelector(".dstat");if(b)b.disabled=on;if(s&&msg)s.textContent=msg}};PANELS.push(p);p.render();return p;
+  PANELS.push({kind:"cms",openFirst:function(){if(!(TAIL&&CMS["HL"+TAIL]))return;if(!copen[0]&&!copen[1])copen[0]=true;render();jump(host.querySelector("[data-ccard]"))},render:render,busy:function(k){if(k!=="cms")return;var s=host.querySelector("[data-st]"),b=host.querySelector(".dbtn");if(s)s.innerHTML=stHTML("cms");if(b)b.disabled=LOADING.cms}});render();
  }
+ function mkWork(host){
+  var wopen={},wgo={};
+  function render(){
+   host.innerHTML=pageHead("Work","","work")+"<div data-body></div>";
+   if(!WORK||!TAIL)return;
+   var body=host.querySelector("[data-body]");
+   var recs=(WORK.regs[TAIL]||[]).filter(function(x){return qm([x.a,x.t,x.s,x.m,x.mel,x.c,x.p,x.f].join(" "))});
+   var now=Date.now(),yr=now-365*864e5,mo=now-30*864e5,tm=function(x){var d=Date.parse(x.d);return isNaN(d)?0:d};
+   var sets=[{n:"모두",items:recs},{n:"최근 1년",items:recs.filter(function(x){return tm(x)>=yr})},{n:"최근 30일",items:recs.filter(function(x){return tm(x)>=mo})}];
+   var ws=QRY.trim()?1:0,effOpen=Object.keys(wopen).filter(function(k){return wopen[k]}).map(Number);
+   if(ws&&!effOpen.length&&recs.length)effOpen=[0];
+   var h='<div class="chips2">'+sets.map(function(st,si){return'<button class="chip2'+(st.items.length?" has":"")+(effOpen.indexOf(si)>=0?" open":"")+'" data-w="'+si+'">'+st.n+" "+st.items.length+"</button>"}).join("")+"</div>";
+   effOpen.forEach(function(si){
+    var G={},ord=[];sets[si].items.forEach(function(x){var k=(x.a||"")+"|"+(x.t||"").toUpperCase();if(!G[k]){G[k]={a:x.a||"",t:x.t||"(제목 없음)",l:[]};ord.push(k)}G[k].l.push(x)});
+    ord.forEach(function(k){G[k].l.sort(function(a,b){return(b.d||"")<(a.d||"")?-1:1})});
+    ord.sort(function(a,b){var x=G[a].l[0].d||"",y=G[b].l[0].d||"";return y<x?-1:y>x?1:0});
+    h+='<div class="dcard" data-wcard="'+si+'"><h4><b>'+esc(sets[si].n)+"</b><span>"+sets[si].items.length+"건 · "+ord.length+"개 결함</span></h4>"+(ord.length?"":'<div class="min">없음</div>');
+    ord.forEach(function(k){var g=G[k],gk=si+"|"+k,go=ws||wgo[gk];
+     h+='<div class="wgh" data-g="'+esc(gk)+'"><span>'+esc((g.a?g.a+" · ":"")+g.t)+" <small>"+g.l.length+"건 · "+esc(g.l[0].d||"날짜 없음")+'</small></span><span class="ar" style="'+(go?"transform:rotate(90deg)":"")+'">›</span></div>';
+     if(go)g.l.forEach(function(x){
+      h+='<div class="wr"><div class="wd">'+esc(x.d||"날짜 없음")+"</div>"+
+       '<div class="wlab">Malfunction</div><div class="wm">'+esc(x.m||x.s||"-")+"</div>"+
+       (x.mel?'<div class="wl"><i>MEL</i>'+esc(x.mel)+"</div>":"")+
+       (x.c?'<div class="wl"><i>조치</i>'+esc(x.c)+"</div>":"")+
+       (x.p?'<div class="wl"><i>부품</i>'+esc(x.p)+"</div>":"")+
+       (x.f?'<div class="wl"><i>Fault DB</i>'+esc(x.f)+"</div>":"")+"</div>"});
+    });
+    h+="</div>"});
+   body.innerHTML=h;
+   body.querySelectorAll("[data-w]").forEach(function(x){x.onclick=function(){var si=+x.getAttribute("data-w");wopen[si]=!wopen[si];render();if(wopen[si])jump(host.querySelector('[data-wcard="'+si+'"]'))}});
+   body.querySelectorAll("[data-g]").forEach(function(x){x.onclick=function(){var k=x.getAttribute("data-g");wgo[k]=!wgo[k];render()}});
+  }
+  PANELS.push({kind:"work",openFirst:function(){if(!(WORK&&TAIL))return;var any=Object.keys(wopen).some(function(k){return wopen[k]});if(!any)wopen[0]=true;render();jump(host.querySelector("[data-wcard]"))},render:render,busy:function(){}});render();
+ }
+
  // ---- Google 연동 설정 (Client ID)
  var gcardEl=null;
  function gOpen(){if(gcardEl){gcardEl.querySelector(".gb").hidden=false;try{gcardEl.scrollIntoView({block:"center"})}catch(e){}}}
@@ -312,7 +354,36 @@ function mount(el,opts){
   gcardEl.querySelector(".gsave").onclick=function(){var v=gi.value.trim();try{localStorage.setItem("rf_gclient",v);localStorage.removeItem("rf_gok");sessionStorage.removeItem("rf_gtok");localStorage.removeItem("ams_gtok")}catch(e){}GTOKEN=null;gs.textContent=v?"Client ID 저장됨":"Client ID 필요";gm.textContent=v?"저장했어요. '연결 확인'을 눌러 Google 로그인 하세요.":"Client ID를 지웠어요."};
   gcardEl.querySelector(".gchk").onclick=function(){gm.textContent="확인 중...";gapi("profile",{}).then(function(p){gm.textContent="연결됨: "+p.emailAddress;try{localStorage.setItem("rf_gemail",p.emailAddress)}catch(x){}}).catch(function(e){gm.textContent=errMsg(e)+(e&&e.message&&e.code!=="no_client"?" ("+e.message+")":"")})};
  }
- // ---------- 한 화면: MEL / CDL / NEF 버튼 (눌러서 펼치고 접기) ----------
+ // ---------- 4개 페이지 (검색·Tail No.는 모든 페이지에 고정) ----------
+ function updateTabs(){
+  var c=counts(),h="";
+  PAGES.forEach(function(p){var n=c[p];h+='<button data-p="'+p+'" class="'+(p===page?"on":"")+'">'+PLAB[p]+(p!=="mel"?' <i class="'+(n>0?"hot":"")+'">'+(n==null?"–":n)+"</i>":"")+"</button>"});
+  var tb=$("tabs");tb.innerHTML=h;
+  tb.querySelectorAll("button").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-p");showPage(p,PAGES.indexOf(p)>PAGES.indexOf(page)?1:-1);openDetail(p)}});
+ }
+ function showPage(p,dir){
+  if(PAGES.indexOf(p)<0)return;page=p;
+  el.querySelectorAll("section[data-p]").forEach(function(s){var on=s.getAttribute("data-p")===p;s.hidden=!on;s.classList.remove("inR","inL");if(on&&dir)s.classList.add(dir>0?"inR":"inL")});
+  $("gcard").hidden=!(p==="defer"||p==="cms");
+  updateTabs();
+  try{localStorage.setItem("ams_page",p)}catch(e){}
+  if(p==="defer"||p==="cms")autoRefresh();
+  if(root.scrollTo)try{root.scrollTo(0,0)}catch(e){}
+ }
+ // 손가락으로 좌우로 밀면 페이지 전환 (옆으로 스크롤되는 영역·입력칸에서 시작한 동작은 제외)
+ var app=el.querySelector(".mapp"),sx=0,sy=0,st0=0,skip=false;
+ function hscroll(n){while(n&&n!==app){if(n.nodeType===1&&n.scrollWidth>n.clientWidth+4){var o=getComputedStyle(n).overflowX;if(o==="auto"||o==="scroll")return true}n=n.parentNode}return false}
+ app.addEventListener("touchstart",function(e){if(e.touches.length!==1){skip=true;return}var q=e.touches[0];sx=q.clientX;sy=q.clientY;st0=Date.now();skip=hscroll(e.target)||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)},{passive:true});
+ app.addEventListener("touchend",function(e){if(skip||!e.changedTouches.length)return;var q=e.changedTouches[0],dx=q.clientX-sx,dy=q.clientY-sy;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-st0<900){var k=PAGES.indexOf(page)+(dx<0?1:-1);if(k>=0&&k<PAGES.length)showPage(PAGES[k],dx<0?1:-1)}},{passive:true});
+ // Tail No. 를 바꾸면 DEFER · CMS · Work 가 그 기체 기준으로 자동 갱신 (로그인 없이 가능한 경우에만 자동 조회)
+ function canAuto(){var mcp=!!(root.claude&&typeof root.claude.use==="function"),ok=false;try{ok=localStorage.getItem("ams_mcp_ok")==="1"}catch(e){}return(mcp&&ok)||!!gSaved()}
+ var autoT=null;
+ function autoRefresh(){clearTimeout(autoT);autoT=setTimeout(function(){
+  if(TAIL.length<4||!canAuto())return;var now=Date.now();
+  if(!(DF&&now-DF.at<FRESH)&&!LOADING.defer)loadDefer();
+  var c=CMS["HL"+TAIL];if(!(c&&now-c.at<FRESH)&&!LOADING.cms)loadCms()},500)}
+ // ---------- MEL Dashboard: MEL Entries / MEL Item / CDL / NEF 버튼 (눌러서 펼치고 접기) ----------
  function hasResult(host){return !!host.querySelector(".chr,.it,.nefr,.pf")}
  function drawBtns(){
   var h="";KEYS.forEach(function(k){h+='<button class="chip2 has'+(OPEN[k]?" open":"")+'" data-k="'+k+'">'+LAB[k]+"</button>"});
@@ -332,9 +403,9 @@ function mount(el,opts){
   mel.setQuery(QRY);showLists();
   var mt=data.meta||{};$("pfoot").textContent=(mt.src||"MEL")+" 기준 · 참고용 (출발 판단은 공식 MEL 원문으로 확인)";
   startItems(data);
-  mkPanel($("cmsp"),{secs:[],cms:true,mel:function(){return mel}});
-  mkPanel($("wfp"),{secs:[],cms:false,wf:true});
-  mkPanel($("defer"),{secs:[0,1,2,3],cms:false,mel:function(){return mel}});
+  mkCms($("cmsp"));
+  
+  mkDefer($("defer"));
  }
 
  // ---------- MEL Item (챕터별 목록 → 항목을 누르면 A·B·C·D 전부) ----------
@@ -413,18 +484,23 @@ function mount(el,opts){
  }
  // ---------- 공용: 검색어 · Tail No (한 곳에서 입력) ----------
  function setTail(v,from){v=String(v||"").replace(/\D/g,"");if(v===TAIL)return;TAIL=v;try{localStorage.setItem("ecam_reg",v)}catch(e){}
-  if(rI.value!==v)rI.value=v;if(from!=="mel"&&mel)mel.setTail(v);if(items)items.setTail(v);if(cdl)cdl.setTail(v);refreshAll()}
- qI.oninput=function(){QRY=qI.value;if(mel)mel.setQuery(QRY);if(items)items.setQuery(QRY);if(cdl)cdl.setQuery(QRY);if(nef)nef.setQuery(QRY);showLists()};
+  if(rI.value!==v)rI.value=v;if(from!=="mel"&&mel)mel.setTail(v);if(items)items.setTail(v);if(cdl)cdl.setTail(v);refreshAll();autoRefresh()}
+ qI.oninput=function(){QRY=qI.value;if(mel)mel.setQuery(QRY);if(items)items.setQuery(QRY);if(cdl)cdl.setQuery(QRY);if(nef)nef.setQuery(QRY);WQ=QRY;refreshAll();showLists()};
  rI.oninput=function(){setTail(rI.value,"top")};
  // ---------- 시작 ----------
  function fail(id,m){$(id).innerHTML='<div style="padding:12px 16px;color:#d33;font-size:13px">'+esc(m)+"</div>"}
  drawBtns();buildGcard($("gcard"));
+ var p0="mel";try{p0=localStorage.getItem("ams_page")||"mel"}catch(e){}showPage(PAGES.indexOf(p0)>=0?p0:"mel",0);
  if(gId()&&!(root.claude&&typeof root.claude.use==="function"))setTimeout(function(){loadGis().catch(function(){})},300);
  var d=opts.data||{};
+ var P4=d.work?Promise.resolve(d.work):getJSON(dataBase+"work-data.json");
  var P1=d.mel?Promise.resolve(d.mel):getJSON(dataBase+"mel-data.json"),P2=d.cdl?Promise.resolve(d.cdl):getJSON(dataBase+"cdl-data.json"),P3=d.nef?Promise.resolve(d.nef):getJSON(dataBase+"nef-data.json");
  P1.then(startMel).catch(function(e){fail("melhost","MEL 데이터를 불러오지 못했어요 ("+(e&&e.message||e)+")")});
  P2.then(startCdl).catch(function(e){fail("cdlhost","CDL 데이터를 불러오지 못했어요 ("+(e&&e.message||e)+")")});
+ P4.then(function(w){WORK=w;mkWork($("wfp"))}).catch(function(e){fail("wfp","Work 데이터를 불러오지 못했어요 ("+(e&&e.message||e)+")")});
  P3.then(startNef).catch(function(e){fail("nefhost","NEF 데이터를 불러오지 못했어요 ("+(e&&e.message||e)+")")});
+ autoRefresh();
+ setInterval(function(){PANELS.forEach(function(p){if(p.busy){p.busy("defer");p.busy("cms")}})},30000);
  return{open:function(k,on){OPEN[k]=on!==false;drawBtns();showLists()}};
 }
 root.MelApp={mount:mount};
