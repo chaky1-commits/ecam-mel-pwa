@@ -39,14 +39,14 @@ if(!segs.length||!opts.renderOps){cv.style.display="none";return}
 cv.innerHTML='<div class="min">원본 페이지 불러오는 중…</div>';
 Promise.resolve(opts.renderOps(segs,cv)).then(function(ok){if(ok&&cv.nextElementSibling)cv.nextElementSibling.style.display="none";else cv.style.display="none"}).catch(function(){cv.style.display="none"})})(cvs[i])}
 function opsLink(x){return esc(x).replace(/(OpsProc\s+)(\d\d-\d\d-\d\d(?:-\d\d)?[A-Z]?)/g,function(m,a,c){return a+'<a class="rf op" data-op="'+c+'">'+c+"</a>"})}
-function itemHTML(ref,r,only){var b0=ref.replace(/[A-Z]$/,""),I=M.items,bl=I[b0]||[];
+function itemHTML(ref,r,only,noTitle){var b0=ref.replace(/[A-Z]$/,""),I=M.items,bl=I[b0]||[];
 if(!bl.length)Object.keys(I).forEach(function(k){if(k.indexOf(b0+"-")==0)bl=bl.concat(I[k])});
 var h='<div class="mi">';
 if(!bl.length)return h+'<div class="min">MEL Items에서 '+esc(ref)+" 항목을 찾지 못했어요</div></div>";
 var all=bl.length;bl=bl.filter(function(b){return apOK(b.ap,r)});if(!bl.length)return h+'<div class="min">'+esc(r)+" 기체에 적용되는 "+esc(ref)+" 항목이 없어요</div></div>";
 bl.forEach(function(b){
 var ss=b.subs.slice().sort(function(x,y){return x.c<y.c?-1:1});if(only&&/[A-Z]$/.test(ref))ss=ss.filter(function(x){return x.c===ref});if(only&&!ss.length)return;
-h+='<div><div class="mih">'+esc(b.n+"  "+clean(b.t))+'</div><div class="ap">Applicable to: '+esc((b.ap||[]).join(", ")||"-")+"</div>";
+h+='<div>'+((only||noTitle)?"":'<div class="mih">'+esc(b.n+"  "+clean(b.t))+'</div>')+'<div class="ap">Applicable to: '+esc((b.ap||[]).join(", ")||"-")+"</div>";
 if(b.note)h+='<div class="min">'+esc(b.note)+"</div>";
 ss.forEach(function(s){
 h+='<div class="ms'+(s.c===ref?" hl":"")+'"><div class="msh">'+esc(s.c+(s.t?"  "+clean(s.t):""))+'</div><div class="rg"><div>Repair interval</div><div>Nbr installed</div><div>Nbr required</div><div>Placard</div><div class="v">'+esc(s.ri||"-")+'</div><div class="v">'+esc(s.ni||"-")+'</div><div class="v">'+esc(s.nr||"-")+'</div><div class="v">'+esc(s.pl||"-")+"</div></div>"+(s.x?'<div class="msx">'+opsLink(s.x)+"</div>":"")+'<div class="opp"></div></div>'});
@@ -63,10 +63,10 @@ function titleRx(t){var u=clean(t).toUpperCase().replace(/(\w)((?:\([A-Z0-9]\))+
 var e=u.replace(/[.*+?^${}()|\\\/\-]/g,"\\$&").replace(/\u0001/g,"[").replace(/\u0002/g,"]").replace(/\\\+/g,"[+\\s]").replace(/\s+/g,"\\s+");
 return new RegExp("(^|[^A-Z0-9])"+e+"($|[^A-Z0-9])")}
 function findEntries(text,r){if(!M._rx){M.entries.forEach(function(e){try{e._rx=titleRx(e.t)}catch(x){e._rx=null}});M._rx=1}
-var T=String(text||"").toUpperCase().replace(/["“”‘’']/g," "),all=M.entries.filter(function(e){return e._rx&&e._rx.test(T)});
+var T=String(text||"").toUpperCase().replace(/["“”‘’']/g," "),T2=T.replace(/([A-Z])(\d)/g,"$1 $2"),all=M.entries.filter(function(e){return e._rx&&(e._rx.test(T)||e._rx.test(T2))});
 return{list:all.filter(function(e){return apOK(e.ap,r)}),any:all.length>0}}
 function melFoot(){if(opts.embedded)return"";return'<div class="ft" style="padding:6px 0 0">'+esc((M.meta.src||"MEL")+" · "+(M.meta.date||"")+" 기준 · 참고용 (출발 판단은 공식 MEL 원문으로 확인)")+"</div>"}
-function renderRef(host,ref,tail,only){bindRefs(host);host.innerHTML=itemHTML(ref,tail||"",only)+melFoot()}
+function renderRef(host,ref,tail,only,noTitle){bindRefs(host);host.innerHTML=itemHTML(ref,tail||"",only,noTitle)+melFoot()}
 function renderEntries(host,text,tail){bindRefs(host);var f=findEntries(text,tail||"");
 host.innerHTML=(f.list.length?f.list.map(function(e){return entryHTML(e,tail||"")}).join(""):'<div class="min">'+(f.any?"MEL Entries에는 있지만 이 기체"+(tail?"(HL"+esc(tail)+")":"")+"에는 해당하지 않아요":"MEL 문서에서 일치하는 항목을 찾지 못했어요")+"</div>")+melFoot()}
 function prep(){var g={};M.entries.forEach(function(e){e._t=clean(e.t);e._c=e.id.slice(3,5);var w=e._t.split(/\s+/);e._w=w;var k=e._c+"|"+w[0];(g[k]=g[k]||[]).push(e)});
@@ -132,7 +132,7 @@ setTail:function(t){$("reg").value=String(t||"");if(M)draw()},
 setQuery:function(q){$("q").value=String(q||"");if(M)draw()},
 reload:function(d){boot(d)},
 slot:function(){return $("slot")},
-renderRef:function(h,r,t,o){if(M)renderRef(h,r,t,o)},
+renderRef:function(h,r,t,o,n){if(M)renderRef(h,r,t,o,n)},
 renderEntries:function(h,x,t){if(M)renderEntries(h,x,t)}
 };
 }

@@ -48,6 +48,9 @@ var CSS=".mapp{--bg:#f3f4f6;font:16px/1.4 system-ui,-apple-system,'Noto Sans KR'
 ".mapp .tabs4 button.on{color:#fff;box-shadow:inset 0 -3px 0 #21a838}.mapp .tabs4 button i{font-style:normal;font-size:12px;background:#333;color:#bbb;border-radius:10px;padding:1px 7px;margin-left:3px}.mapp .tabs4 button i.hot{background:#21a838;color:#fff}"+
 ".mapp section[hidden]{display:none}"+
 ".mapp .dcard{scroll-margin-top:132px}"+
+".mapp .lh{display:inline-block;margin:12px 16px 4px;color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:2px 10px}.mapp .lh-mel{background:#1f9d3a}.mapp .lh-item{background:#2f6fed}.mapp .lh-cdl{background:#e08a00}.mapp .lh-nef{background:#8a4fd6}"+
+".mapp .zc{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;background:rgba(0,0,0,.74);color:#fff;border-radius:22px;padding:2px 4px}"+
+".mapp .zc button{background:none;border:0;color:#fff;font:800 16px system-ui,-apple-system,sans-serif;padding:8px 12px}.mapp .zc span{font:600 13px system-ui;min-width:46px;text-align:center}"+
 "@keyframes mslR{from{transform:translateX(36px);opacity:.2}to{transform:none;opacity:1}}@keyframes mslL{from{transform:translateX(-36px);opacity:.2}to{transform:none;opacity:1}}.mapp section.inR{animation:mslR .22s ease-out}.mapp section.inL{animation:mslL .22s ease-out}"+
 ".mapp .pft{padding:0 0 8px;font-size:12px}"+
 ".mapp .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#999;vertical-align:middle}.mapp .dot.g{background:#21a838}.mapp .dot.o{background:#e08a00}.mapp .dot.y{background:#e0b000}.mapp .dot.r{background:#d33}"+
@@ -76,13 +79,18 @@ function mount(el,opts){
  el.innerHTML='<div class="mapp"><div class="emel" data-id="root">'+
   '<div class="fix"><div class="top2"><h1>Aircraft Malfunction Status</h1><div class="hrow"><div class="fld"><span>🔍</span><input data-id="q" type="search" placeholder="Search..."></div><div class="fld tl"><span>✈️</span><input data-id="reg" inputmode="numeric" placeholder="Tail No."></div></div></div><div class="tabs4" data-id="tabs"></div></div>'+
   '<section data-p="mel"><div class="sec"><div class="stt">MEL Dashboard</div><div class="ft pft" data-id="pfoot"></div><div class="chips2" data-id="btns"></div></div>'+
-  '<div class="dl" data-id="l-mel" hidden><div data-id="melhost"></div></div><div class="dl" data-id="l-item" hidden><div data-id="itemhost"></div></div><div class="dl" data-id="l-cdl" hidden><div data-id="cdlhost"></div></div><div class="dl" data-id="l-nef" hidden><div data-id="nefhost"></div></div></section>'+
+  '<div class="dl" data-id="l-mel" hidden><div class="lh lh-mel">MEL Entries</div><div data-id="melhost"></div></div><div class="dl" data-id="l-item" hidden><div class="lh lh-item">MEL Item</div><div data-id="itemhost"></div></div><div class="dl" data-id="l-cdl" hidden><div class="lh lh-cdl">CDL</div><div data-id="cdlhost"></div></div><div class="dl" data-id="l-nef" hidden><div class="lh lh-nef">NEF</div><div data-id="nefhost"></div></div><div class="em" data-id="lnone" hidden></div></section>'+
   '<section data-p="defer" hidden><div data-id="defer"></div></section><section data-p="cms" hidden><div data-id="cmsp"></div></section><section data-p="work" hidden><div data-id="wfp"></div></section>'+
-  '<div data-id="gcard" hidden></div></div></div>';
+  '<div data-id="gcard" hidden></div></div><div class="zc" data-id="zc"><button data-z="-">A−</button><span></span><button data-z="+">A+</button></div></div>';
  function $(i){return el.querySelector('[data-id="'+i+'"]')}
  var PAGES=["mel","defer","cms","work"],PLAB={mel:"MEL",defer:"DEFER",cms:"CMS",work:"Work"},page="mel",KEYS=["mel","item","cdl","nef"],LAB={mel:"MEL Entries",item:"MEL Item",cdl:"CDL",nef:"NEF"},OPEN={mel:false,item:false,cdl:false,nef:false},TAIL="",QRY="",mel=null,items=null,cdl=null,nef=null,docP={};
  try{TAIL=(localStorage.getItem("ecam_reg")||"").replace(/\D/g,"")}catch(e){}
  var qI=$("q"),rI=$("reg");rI.value=TAIL;
+ var ZM=110;try{var zs=+localStorage.getItem("ams_zoom");if(zs>=70&&zs<=200)ZM=zs}catch(e){}
+ function applyZoom(){$("root").style.zoom=ZM/100;$("zc").querySelector("span").textContent=ZM+"%";try{localStorage.setItem("ams_zoom",ZM)}catch(e){}}
+ $("zc").onclick=function(e){var b=e.target.closest("button"),sp=e.target.closest("span");if(b){ZM=Math.max(70,Math.min(200,ZM+(b.getAttribute("data-z")==="+"?10:-10)));applyZoom()}else if(sp){ZM=110;applyZoom()}};
+ applyZoom();
+ function zoomed(){return !!(root.visualViewport&&root.visualViewport.scale>1.02)}
  // ---------- 원본 PDF ----------
  function pdfDoc(key){
   if(!docP[key]&&!(opts.pdf&&opts.pdf[key]))docP[key]=Promise.resolve(null);
@@ -93,6 +101,15 @@ function mount(el,opts){
   }).catch(function(){return null});
   return docP[key];
  }
+ function trimBottom(cv){
+  try{var ctx=cv.getContext("2d"),w=cv.width,h=cv.height,y=h-1,pad=Math.max(6,Math.round(h*0.01));
+   while(y>0){var n=Math.min(6,y+1),d=ctx.getImageData(0,y-n+1,w,n).data,hit=false;
+    for(var i=0;i<d.length;i+=4){if(d[i+3]>12&&(d[i]<245||d[i+1]<245||d[i+2]<245)){hit=true;break}}
+    if(hit)break;y-=n}
+   var nh=Math.min(h,y+1+pad);
+   if(nh<h-8&&nh>8){var c2=document.createElement("canvas");c2.width=w;c2.height=nh;c2.getContext("2d").drawImage(cv,0,0);cv.height=nh;cv.getContext("2d").drawImage(c2,0,0)}
+  }catch(e){}
+ }
  function renderSegs(key,segs,host){
   return pdfDoc(key).then(function(doc){
    if(!doc)return false;
@@ -100,7 +117,7 @@ function mount(el,opts){
    segs.forEach(function(g){chain=chain.then(function(){return doc.getPage(g[0]).then(function(page){
     var xMin=g[5]||0,xMax=g[6]||g[3],cw=xMax-xMin,scale=css/cw*dpr,H=g[1]-g[2];
     var cv=document.createElement("canvas");cv.width=Math.round(cw*scale);cv.height=Math.max(1,Math.round(H*scale));host.appendChild(cv);
-    return page.render({canvasContext:cv.getContext("2d"),viewport:page.getViewport({scale:scale}),transform:[1,0,0,1,-xMin*scale,-(g[4]-g[1])*scale]}).promise})})});
+    return page.render({canvasContext:cv.getContext("2d"),viewport:page.getViewport({scale:scale}),transform:[1,0,0,1,-xMin*scale,-(g[4]-g[1])*scale]}).promise.then(function(){trimBottom(cv)})})})});
    return chain.then(function(){return true});
   }).catch(function(){return false});
  }
@@ -255,7 +272,7 @@ function mount(el,opts){
    var api=mel;if(!api){panel.innerHTML='<div class="min">MEL 데이터를 불러오는 중이에요</div>';return}
    if(!TAIL)panel.innerHTML='<div class="min" style="color:#d33">Tail No.를 입력하면 해당 기체 항목만 보여줘요</div>';
    var out=document.createElement("div");panel.appendChild(out);
-   if(kind==="defer"){var m=/(\d\d-\d\d-\d\d(?:-\d\d)?[A-Z]?)/.exec(x.no||"");if(m)api.renderRef(out,m[1],TAIL,true);else out.innerHTML='<div class="min">MEL 번호(NO)가 없어서 표시할 항목이 없어요</div>'}
+   if(kind==="defer"){var m=/(\d\d-\d\d-\d\d(?:-\d\d)?[A-Z]?)/.exec(x.no||"");if(m)api.renderRef(out,m[1],TAIL,true,true);else out.innerHTML='<div class="min">MEL 번호(NO)가 없어서 표시할 항목이 없어요</div>'}
    else api.renderEntries(out,x.warn,TAIL)};
  }
  function pageHead(title,btn,kind){return'<div class="dh"><b>'+title+(TAIL?" · "+esc(kind==="cms"?"HL"+TAIL:TAIL):"")+"</b>"+(btn?'<button class="dbtn"'+(LOADING[kind]?" disabled":"")+">"+btn+"</button>":"")+'</div><div class="dstat" data-st>'+(kind==="work"?workSt():stHTML(kind))+"</div>"}
@@ -373,8 +390,8 @@ function mount(el,opts){
  // 손가락으로 좌우로 밀면 페이지 전환 (옆으로 스크롤되는 영역·입력칸에서 시작한 동작은 제외)
  var app=el.querySelector(".mapp"),sx=0,sy=0,st0=0,skip=false;
  function hscroll(n){while(n&&n!==app){if(n.nodeType===1&&n.scrollWidth>n.clientWidth+4){var o=getComputedStyle(n).overflowX;if(o==="auto"||o==="scroll")return true}n=n.parentNode}return false}
- app.addEventListener("touchstart",function(e){if(e.touches.length!==1){skip=true;return}var q=e.touches[0];sx=q.clientX;sy=q.clientY;st0=Date.now();skip=hscroll(e.target)||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)},{passive:true});
- app.addEventListener("touchend",function(e){if(skip||!e.changedTouches.length)return;var q=e.changedTouches[0],dx=q.clientX-sx,dy=q.clientY-sy;
+ app.addEventListener("touchstart",function(e){if(e.touches.length!==1){skip=true;return}var q=e.touches[0];sx=q.clientX;sy=q.clientY;st0=Date.now();skip=hscroll(e.target)||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||zoomed()},{passive:true});
+ app.addEventListener("touchend",function(e){if(skip||zoomed()||!e.changedTouches.length)return;var q=e.changedTouches[0],dx=q.clientX-sx,dy=q.clientY-sy;
   if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-st0<900){var k=PAGES.indexOf(page)+(dx<0?1:-1);if(k>=0&&k<PAGES.length)showPage(PAGES[k],dx<0?1:-1)}},{passive:true});
  // Tail No. 를 바꾸면 DEFER · CMS · Work 가 그 기체 기준으로 자동 갱신 (로그인 없이 가능한 경우에만 자동 조회)
  function canAuto(){var mcp=!!(root.claude&&typeof root.claude.use==="function"),ok=false;try{ok=localStorage.getItem("ams_mcp_ok")==="1"}catch(e){}return(mcp&&ok)||!!gSaved()}
@@ -391,11 +408,14 @@ function mount(el,opts){
   $("btns").querySelectorAll(".chip2").forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-k");OPEN[k]=!OPEN[k];drawBtns();showLists()}});
  }
  function showLists(){
-  var q=QRY.trim();
+  var q=QRY.trim(),sel=KEYS.filter(function(k){return OPEN[k]});
   KEYS.forEach(function(k){var box=$("l-"+k),host=$(k==="mel"?"melhost":k+"host");
-   var on=q?hasResult(host):OPEN[k];       // 검색 중에는 결과가 있는 목록만 자동으로 펼침
+   // 검색 중: 선택한 버튼이 있으면 그 목록 안에서만, 없으면 전체에서 찾은 결과를 구분 라벨과 함께 표시
+   var on=q?(hasResult(host)&&(!sel.length||OPEN[k])):OPEN[k];
    box.hidden=!on;
-   var b=$("btns").querySelector('[data-k="'+k+'"]');if(b)b.classList.toggle("open",!!on)});
+   var b=$("btns").querySelector('[data-k="'+k+'"]');if(b)b.classList.toggle("open",!!OPEN[k])});
+  var none=q&&KEYS.every(function(k){return $("l-"+k).hidden}),ln=$("lnone");
+  ln.hidden=!none;if(none)ln.textContent=sel.length?"선택한 목록("+sel.map(function(k){return LAB[k]}).join(", ")+")에서 결과가 없어요":"MEL Entries · MEL Item · CDL · NEF 어디에도 결과가 없어요";
  }
  // ---------- MEL ----------
  function startMel(data){
@@ -425,7 +445,7 @@ function mount(el,opts){
     h+='<div class="chr" data-c="'+c+'"><div class="ch">'+esc(c+" "+(ITEMCH[c]||""))+' <small>('+rows.length+')</small></div><span class="ar" style="'+(open?"transform:rotate(90deg)":"")+'">›</span></div>';
     if(open)rows.forEach(function(n){h+='<div class="it'+(OK[n]?" open":"")+'" data-n="'+n+'"><div class="hd"><span>'+esc(ttl(n))+'</span><span class="rt"><span class="ar">›</span></span></div><div class="bd">'+(OK[n]?'<div class="ibody" data-n="'+n+'"></div>':"")+"</div></div>"})});
    L.innerHTML=h||'<div class="em">결과 없음</div>';
-   L.querySelectorAll(".ibody").forEach(function(b){mel.renderRef(b,b.getAttribute("data-n"),r,false)});
+   L.querySelectorAll(".ibody").forEach(function(b){mel.renderRef(b,b.getAttribute("data-n"),r,false,true)});
    showLists();
   }
   L.addEventListener("click",function(e){
@@ -440,7 +460,7 @@ function mount(el,opts){
   var host=$("cdlhost"),OC={},OS={},Q="";
   host.innerHTML='<div class="list" data-id="cl"></div>';
   var L=host.querySelector('[data-id="cl"]');
-  function blockHTML(sk,b,bi){return'<div class="cdlb"><div class="cdlh">'+esc(b.h)+(b.cr?" · Criteria: "+esc(b.cr):"")+" · "+esc(b.ap.join(", "))+'</div><div class="cdlv" data-seg="'+esc(JSON.stringify([b.seg]))+'"></div><div class="cdlt" style="display:none">'+esc(b.x)+"</div></div>"}
+  function blockHTML(sk,b,bi){return'<div class="cdlb"><div class="cdlv" data-seg="'+esc(JSON.stringify([b.seg]))+'"></div><div class="cdlt" style="display:none">'+esc(b.x)+"</div></div>"}
   function subs(c,k,r){return c.subs.filter(function(s){var ok=s.pages.some(function(p){return p.blocks.some(function(b){return apOK(b.ap,r)})});if(!ok)return false;if(!k)return true;
    var hay=(s.code+" "+s.t+" "+c.t+" "+s.pages.map(function(p){return p.blocks.map(function(b){return b.x}).join(" ")}).join(" ")).toLowerCase();return k.split(/\s+/).every(function(w){return hay.indexOf(w)>=0})}).sort(function(a,b){if(!k)return 0;var f=function(s){return(s.code+" "+s.t).toLowerCase().indexOf(k)>=0?0:1};return f(a)-f(b)})}
   function draw(){
